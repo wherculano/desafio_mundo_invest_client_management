@@ -29,7 +29,7 @@ class ClientRepository:
             Client: Persisted client.
         """
         self.db.add(client)
-        self.db.commit()
+        self.db.flush()
         self.db.refresh(client)
 
         return client
@@ -58,7 +58,8 @@ class ClientRepository:
         Returns:
             Client: Client persisted.
         """
-        self.db.commit()
+        self.db.add(client)
+        self.db.flush()
         self.db.refresh(client)
 
         return client

@@ -40,6 +40,7 @@ class ClientService:
         )
 
         created_client = self.repository.create(client)
+        self.repository.db.commit()
 
         self.pipefy_client.build_create_card_mutation(
             name=created_client.name,
