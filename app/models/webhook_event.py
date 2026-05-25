@@ -7,11 +7,11 @@ from app.database.database import Base
 
 class WebhookEvent(Base):
     """
-    Representa um evento processado de webhook.
+    Represents a processed webhook event.
 
     Attributes:
-        id: Identificador interno.
-        event_id: ID único do evento.
+        id: Internal identifier.
+        event_id: Unique event ID.
     """
 
     __tablename__ = "webhook_events"

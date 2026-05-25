@@ -21,14 +21,14 @@ def create_client(
     db: Session = Depends(get_db),
 ) -> ClientResponseSchema:
     """
-    Endpoint de criação de cliente.
+    Client creation endpoint.
 
     Args:
-        payload: Payload de criação.
-        db: Sessão do banco.
+        payload: Creation payload.
+        db: Database session.
 
     Returns:
-        ClientResponseSchema: Cliente criado.
+     ClientResponseSchema: Client created.
     """
     repository = ClientRepository(db)
 

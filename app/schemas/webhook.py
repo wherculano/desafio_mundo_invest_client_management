@@ -6,7 +6,7 @@ from pydantic import EmailStr
 
 class PipefyWebhookSchema(BaseModel):
     """
-    Schema do webhook do Pipefy.
+    Pipefy webhook schema.
     """
 
     event_id: str

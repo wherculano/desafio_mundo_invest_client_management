@@ -1,6 +1,6 @@
 class PipefyClient:
     """
-    Cliente responsável pelas mutations GraphQL do Pipefy.
+    Client responsible for Pipefy's GraphQL mutations.
     """
 
     @staticmethod
@@ -10,15 +10,15 @@ class PipefyClient:
         assets_value: float,
     ) -> str:
         """
-        Monta mutation de criação de card.
+        Sets up a card creation mutation.
 
         Args:
-            name: Nome do cliente.
-            email: Email do cliente.
-            assets_value: Patrimônio do cliente.
+            name: Client name.
+            email: Client email.
+            assets_value: Client's assets.
 
         Returns:
-            str: Mutation GraphQL.
+            str: GraphQL mutation.
         """
         return f"""
         mutation {{
@@ -41,15 +41,15 @@ class PipefyClient:
         priority: str,
     ) -> str:
         """
-        Monta mutation de atualização do card.
+        Sets up card update mutation.
 
         Args:
-            card_id: ID do card.
-            status: Novo status.
-            priority: Prioridade calculada.
+            card_id: Card ID.
+            status: New status.
+            priority: Calculated priority.
 
         Returns:
-            str: Mutation GraphQL.
+            str: GraphQL Mutation
         """
         return f"""
         mutation {{

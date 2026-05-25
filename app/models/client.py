@@ -8,16 +8,16 @@ from app.database.database import Base
 
 class Client(Base):
     """
-    Representa um cliente da aplicação.
+   Represents a client of the application.
 
     Attributes:
-        id: Identificador único.
-        name: Nome do cliente.
-        email: Email do cliente.
-        request_type: Tipo de solicitação.
-        assets_value: Valor do patrimônio.
-        status: Status atual do cliente.
-        priority: Prioridade do cliente.
+        id: Unique identifier.
+        name: Client name.
+        email: Client email.
+        request_type: Request type.
+        assets_value: Asset value.
+        status: Current client status.
+        priority: Client priority.
     """
 
     __tablename__ = "clients"

@@ -23,14 +23,15 @@ def process_webhook(
     db: Session = Depends(get_db),
 ) -> dict[str, str]:
     """
-    Endpoint de processamento de webhook.
+    Webhook processing endpoint.
 
     Args:
-        payload: Payload do webhook.
-        db: Sessão do banco.
+        payload: Webhook payload.
+        db: Database session.
 
     Returns:
-        dict[str, str]: Resultado do processamento.
+        dict[str, str]: Processing result.
+
     """
     service = WebhookService(
         client_repository=ClientRepository(db),

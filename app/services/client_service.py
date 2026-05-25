@@ -6,7 +6,7 @@ from app.schemas.client import ClientCreateSchema
 
 class ClientService:
     """
-    Serviço responsável pelas regras de negócio de cliente.
+    Service responsible for the client's business rules.
     """
 
     def __init__(
@@ -22,13 +22,13 @@ class ClientService:
         payload: ClientCreateSchema,
     ) -> Client:
         """
-        Cria cliente e monta mutation GraphQL.
+        Creates a client and assembles a GraphQL mutation.
 
         Args:
-            payload: Dados do cliente.
+            Payload: Client data.
 
         Returns:
-            Client: Cliente criado.
+            Client: Created client.
         """
         client = Client(
             name=payload.cliente_nome,

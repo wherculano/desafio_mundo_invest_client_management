@@ -19,9 +19,9 @@ app.include_router(webhook_router)
 @app.get("/health")
 def healthcheck() -> dict[str, str]:
     """
-    Endpoint de verificação de saúde.
+    Health check endpoint.
 
     Returns:
-        dict[str, str]: Status da aplicação.
+        dict[str, str]: Application status.
     """
     return {"status": "ok"}

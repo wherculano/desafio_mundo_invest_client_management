@@ -5,7 +5,7 @@ from pydantic import EmailStr
 
 class ClientCreateSchema(BaseModel):
     """
-    Schema de criação de cliente.
+    Client creation schema.
     """
 
     cliente_nome: str
@@ -16,7 +16,7 @@ class ClientCreateSchema(BaseModel):
 
 class ClientResponseSchema(BaseModel):
     """
-    Schema de resposta de cliente.
+    Client response schema.
     """
 
     id: int

@@ -12,7 +12,7 @@ from app.schemas.webhook import PipefyWebhookSchema
 
 class WebhookService:
     """
-    Serviço responsável pelo processamento do webhook.
+    Service responsible for processing the webhook.
     """
 
     def __init__(
@@ -30,13 +30,13 @@ class WebhookService:
         payload: PipefyWebhookSchema,
     ) -> dict[str, str]:
         """
-        Processa webhook do Pipefy.
+        Processes Pipefy webhook. 
 
-        Args:
-            payload: Payload do webhook.
+        Args: 
+            payload: Webhook payload. 
 
-        Returns:
-            dict[str, str]: Resultado do processamento.
+        Returns: 
+            dict[str, str]: Processing result.
         """
         if self.webhook_repository.exists(payload.event_id):
             raise HTTPException(

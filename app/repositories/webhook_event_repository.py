@@ -6,7 +6,7 @@ from app.models.webhook_event import WebhookEvent
 
 class WebhookEventRepository:
     """
-    Repositório de eventos webhook.
+    Webhook event repository.
     """
 
     def __init__(self, db: Session) -> None:
@@ -14,13 +14,13 @@ class WebhookEventRepository:
 
     def exists(self, event_id: str) -> bool:
         """
-        Verifica se evento já existe.
+        Checks if the event already exists.
 
         Args:
-            event_id: ID do evento.
+            event_id: Event ID.
 
         Returns:
-            bool: Resultado da verificação.
+            bool: Result of the check.
         """
         statement = select(WebhookEvent).where(
             WebhookEvent.event_id == event_id,
@@ -30,13 +30,13 @@ class WebhookEventRepository:
 
     def create(self, event_id: str) -> WebhookEvent:
         """
-        Cria evento processado.
+        Creates a processed webhook event.
 
         Args:
-            event_id: ID do evento.
+            event_id: ID of the event.
 
         Returns:
-            WebhookEvent: Evento persistido.
+            WebhookEvent: Processed webhook event.
         """
         event = WebhookEvent(event_id=event_id)
 

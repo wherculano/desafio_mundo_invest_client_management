@@ -7,10 +7,10 @@ from app.database.database import SessionLocal
 
 def get_db() -> Generator[Session, None, None]:
     """
-    Cria uma sessão do banco de dados para cada request.
+    Creates a database session for each request.
 
     Yields:
-        Session: Sessão ativa do banco.
+        Session: Active database session.
     """
     db = SessionLocal()
 

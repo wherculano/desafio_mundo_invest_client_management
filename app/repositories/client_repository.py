@@ -11,22 +11,22 @@ class ClientRepository:
 
     def __init__(self, db: Session) -> None:
         """
-        Inicializa o repositório.
+        Initializes the repository.
 
         Args:
-            db: Sessão do banco.
+            db: Database session.
         """
         self.db = db
 
     def create(self, client: Client) -> Client:
         """
-        Persiste um cliente.
+       Persist a client.
 
         Args:
-            client: Instância do cliente.
+            client: Client instance.
 
         Returns:
-            Client: Cliente persistido.
+            Client: Persisted client.
         """
         self.db.add(client)
         self.db.commit()
@@ -36,13 +36,13 @@ class ClientRepository:
 
     def get_by_email(self, email: str) -> Client | None:
         """
-        Busca cliente por email.
+        Search for client by email.
 
         Args:
-            email: Email do cliente.
+            email: Client's email address.
 
         Returns:
-            Client | None: Cliente encontrado.
+            Client | None: Client found.
         """
         statement = select(Client).where(Client.email == email)
 
@@ -50,13 +50,13 @@ class ClientRepository:
 
     def update(self, client: Client) -> Client:
         """
-        Atualiza cliente.
+        Update client.
 
         Args:
-            client: Cliente atualizado.
+            Client: Client updated.
 
         Returns:
-            Client: Cliente persistido.
+            Client: Client persisted.
         """
         self.db.commit()
         self.db.refresh(client)
