@@ -1,26 +1,19 @@
-[project]
+[tool.poetry]
 name = "pipefy-integration"
 version = "0.1.0"
-package-mode = false
 description = ""
-authors = [
-    {name = "Wagner Herculano",email = "wagherculano@hotmail.com"}
-]
-readme = "README.md"
-requires-python = ">=3.12,<4.0"
-dependencies = [
-    "fastapi[standard] (>=0.136.1,<0.137.0)",
-    "sqlalchemy (>=2.0.49,<3.0.0)",
-    "strawberry-graphql[fastapi] (>=0.316.0,<0.317.0)",
-    "alembic (>=1.18.4,<2.0.0)",
-    "httpx (>=0.28.1,<0.29.0)",
-    "psycopg2-binary (>=2.9.12,<3.0.0)"
-]
+authors = ["Wagner Herculano <wagherculano@hotmail.com>"]
+package-mode = false
 
-
-[build-system]
-requires = ["poetry-core>=2.0.0,<3.0.0"]
-build-backend = "poetry.core.masonry.api"
+[tool.poetry.dependencies]
+python = ">=3.12,<4.0"
+fastapi = {extras = ["standard"], version = ">=0.136.1,<0.137.0"}
+sqlalchemy = ">=2.0.49,<3.0.0"
+strawberry-graphql = {extras = ["fastapi"], version = ">=0.316.0,<0.317.0"}
+alembic = ">=1.18.4,<2.0.0"
+httpx = ">=0.28.1,<0.29.0"
+psycopg2-binary = ">=2.9.12,<3.0.0"
+psycopg = {extras = ["binary"], version = "^3.3.4"}
 
 [tool.poetry.group.dev.dependencies]
 pytest = "^9.0.3"
@@ -30,3 +23,6 @@ ruff = "^0.15.14"
 black = "^26.5.1"
 isort = "^8.0.1"
 
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"
