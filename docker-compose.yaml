@@ -10,5 +10,31 @@ services:
       - "5433:5432"
     volumes:
       - postgres_data:/var/lib/postgresql/data
+
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U admin -d mundo_invest"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  api:
+    build: .
+    container_name: mundo_invest_api
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql+psycopg://admin:admin@postgres:5432/mundo_invest
+    ports:
+      - "8010:8010"
+    volumes:
+      # CORRIGIDO: de /code para /app para bater com o WORKDIR do Dockerfile
+      - .:/app
+    command: >
+      uvicorn app.main:app
+      --host 0.0.0.0
+      --port 8010
+      --reload
+
 volumes:
   postgres_data:
