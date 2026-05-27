@@ -30,15 +30,22 @@ class WebhookService:
         payload: PipefyWebhookSchema,
     ) -> dict[str, str]:
         """
-        Processes Pipefy webhook. 
+        Processes Pipefy webhook.
 
-        Args: 
-            payload: Webhook payload. 
+        Args:
+            payload: Webhook payload.
 
-        Returns: 
+        Returns:
             dict[str, str]: Processing result.
         """
-        if self.webhook_repository.exists(payload.event_id):
+
+        existing_event = (
+            self.webhook_repository.exists(
+                payload.event_id,
+            )
+        )
+
+        if existing_event:
             raise HTTPException(
                 status_code=HTTP_409_CONFLICT,
                 detail="Webhook already processed.",
@@ -48,7 +55,7 @@ class WebhookService:
             payload.cliente_email,
         )
 
-        if client is None:
+        if not client:
             raise HTTPException(
                 status_code=HTTP_404_NOT_FOUND,
                 detail="Client not found.",
@@ -60,17 +67,31 @@ class WebhookService:
             else "prioridade_normal"
         )
 
-        client.priority = priority
         client.status = "Processado"
-
-        self.client_repository.update(client)
+        client.priority = priority
 
         self.webhook_repository.create(payload.event_id)
 
-        self.pipefy_client.build_update_card_mutation(
-            card_id=payload.card_id,
-            status=client.status,
-            priority=priority,
+        self.client_repository.db.commit()
+
+        status_mutation = (
+            self.pipefy_client.build_update_card_mutation(
+                card_id=payload.card_id,
+                field_id="status",
+                value=client.status,
+            )
         )
 
-        return {"message": "Webhook processed successfully."}
+        priority_mutation = (
+            self.pipefy_client.build_update_card_mutation(
+                card_id=payload.card_id,
+                field_id="priority",
+                value=client.priority,
+            )
+        )
+
+        return {
+            "message": "Webhook processado com sucesso.",
+            "status_mutation": str(status_mutation),
+            "priority_mutation": str(priority_mutation),
+        }

@@ -41,7 +41,7 @@ class WebhookEventRepository:
         event = WebhookEvent(event_id=event_id)
 
         self.db.add(event)
-        self.db.commit()
+        self.db.flush()
         self.db.refresh(event)
 
         return event

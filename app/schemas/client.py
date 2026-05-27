@@ -1,4 +1,4 @@
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 from pydantic import ConfigDict
 from pydantic import EmailStr
 
@@ -11,7 +11,7 @@ class ClientCreateSchema(BaseModel):
     cliente_nome: str
     cliente_email: EmailStr
     tipo_solicitacao: str
-    valor_patrimonio: float
+    valor_patrimonio: float = Field(gt=0)
 
 
 class ClientResponseSchema(BaseModel):

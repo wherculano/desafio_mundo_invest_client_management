@@ -1,5 +1,6 @@
-from sqlalchemy import Float
-from sqlalchemy import String
+from decimal import Decimal
+
+from sqlalchemy import Numeric, String
 from sqlalchemy.orm import Mapped
 from sqlalchemy.orm import mapped_column
 
@@ -34,7 +35,7 @@ class Client(Base):
 
     request_type: Mapped[str] = mapped_column(String(255))
 
-    assets_value: Mapped[float] = mapped_column(Float)
+    assets_value: Mapped[Decimal] = mapped_column(Numeric(15, 2))
 
     status: Mapped[str] = mapped_column(String(100))
 
