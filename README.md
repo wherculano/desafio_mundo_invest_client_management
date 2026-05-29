@@ -57,13 +57,13 @@ docker compose up --build
 A API ficará disponível em:
 
 ```text
-http://localhost:8000
+http://localhost:8010
 ```
 
 Swagger:
 
 ```text
-http://localhost:8000/docs
+http://localhost:8010/docs
 ```
 
 # Banco de Dados
@@ -95,7 +95,7 @@ POST /clientes
 ## Exemplo de Requisição
 
 ```bash
-curl -X POST "http://localhost:8000/clientes" \
+curl -X POST "http://localhost:8010/clientes" \
 -H "Content-Type: application/json" \
 -d '{
   "cliente_nome": "João Silva",
@@ -124,7 +124,7 @@ POST /webhooks/pipefy/card-updated
 ## Exemplo de Requisição
 
 ```bash
-curl -X POST "http://localhost:8000/webhooks/pipefy/card-updated" \
+curl -X POST "http://localhost:8010/webhooks/pipefy/card-updated" \
 -H "Content-Type: application/json" \
 -d '{
   "event_id": "evt_123",
